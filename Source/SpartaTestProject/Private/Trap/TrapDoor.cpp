@@ -6,6 +6,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "Utills/CollisionUtill.h"
 
 
 ATrapDoor::ATrapDoor()
@@ -74,7 +75,7 @@ void ATrapDoor::OnTrapOverlap(UPrimitiveComponent* OverlappedComponent, AActor* 
 	OpenDoor();
 	const FVector& LaunchDirection = (GetActorForwardVector() * HorizontalMultiplier + GetActorUpVector() * VerticalMultiplier).GetSafeNormal();
 	const FVector& FinalImpulse = LaunchDirection * Force;
-	const FHitResult ResolvedHit = CalculationHitPoint(OverlappedComponent, OtherComp, bFromSweep, SweepResult);
+	const FHitResult ResolvedHit = UCollisionUtill::CalculationHitPoint(OverlappedComponent, OtherComp, bFromSweep, SweepResult);
 	KnightCharacter->TakeDamageAndRagdoll(FinalImpulse, !bIsInstantKill, ResolvedHit);
 	GetWorldTimerManager().SetTimer(CloseTimerHandle, this, &ATrapDoor::CloseDoor,
 		CloseTime * UGameplayStatics::GetGlobalTimeDilation(GetWorld()), false);

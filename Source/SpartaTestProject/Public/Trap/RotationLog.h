@@ -29,4 +29,7 @@ private:
 	
 	UPROPERTY(EditAnywhere, Category = "Trap")
 	float RotationSpeed;
+
+	UPROPERTY(EditAnywhere, Category = "Trap")
+	bool bIsRollRotation;
 };

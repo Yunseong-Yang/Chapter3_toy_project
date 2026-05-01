@@ -26,9 +26,6 @@ protected:
 	UFUNCTION()
 	virtual void OnTrapOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
 	
-	// Overlap/sweep hit can be unreliable; build a safer impact point for VFX.
-	FHitResult CalculationHitPoint(UPrimitiveComponent* OverlappedComponent, UPrimitiveComponent* OtherComp, bool bFromSweep, const FHitResult& SweepResult) const;
-	
 	void CameraBlockCollision();
 	void ApplyCameraIgnoreToTrapPrimitives();
 	void RestoreCameraCollisionFromCache();

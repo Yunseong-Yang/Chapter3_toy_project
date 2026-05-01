@@ -8,6 +8,7 @@
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FDeathScoreUpdated, int32, Score);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FDeathPanelVisible);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FResetPlayer);
 
 struct FInputActionValue;
 struct FHitResult;
@@ -32,18 +33,20 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 	
 	// bCanSurviveWithArmor=true면 갑옷이 있을 때 1회 생존, false면 갑옷과 무관하게 즉사 처리
-	void TakeDamageAndRagdoll(const FVector& Impulse, bool bCanSurviveWithArmor, const FHitResult& ImpactHit);
-	void SetRespawnCollisionSetting();
+	// bIsDeadZone 파라미터 추가
+	void TakeDamageAndRagdoll(const FVector& Impulse, bool bCanSurviveWithArmor, const FHitResult& ImpactHit, bool bIsDeadZone = false);
+	void SetRespawnCollisionSetting(bool bAdjustCapsuleLocation = true);
 
 	bool GetHasArmor() const { return bHasArmor; }
 	void SetHasArmor(bool bNewHasArmor) { bHasArmor = bNewHasArmor; }
 	bool GetIsRagdollActive() const { return bIsRagdollActive; }
 	bool GetIsDead() const { return bIsDead; }
 	float GetRecoverTime() const { return RecoverTime; }
-	void Die();
+	void Die(bool bIsAlreadyDead = false);
 	
 	FDeathScoreUpdated OnDeathScoreUpdated;
 	FDeathPanelVisible OnDeathPanelVisible;
+	FResetPlayer OnResetPlayer;
 protected:
 	virtual void BeginPlay() override;
 

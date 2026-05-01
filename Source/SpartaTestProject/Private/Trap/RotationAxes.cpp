@@ -4,6 +4,7 @@
 #include "Trap/RotationAxes.h"
 #include "Character/KnightCharacter.h"
 #include "Components/SceneComponent.h"
+#include "Utills/CollisionUtill.h"
 
 
 ARotationAxes::ARotationAxes()
@@ -45,7 +46,7 @@ void ARotationAxes::OnTrapOverlap(UPrimitiveComponent* OverlappedComponent, AAct
 	
 	const FVector& PushDirection = (GetActorRightVector() * RightVectorMultiplier + GetActorUpVector() * UpVectorMultiplier).GetSafeNormal();
 	const FVector& FinalImpulse = PushDirection * Force;
-	const FHitResult ResolvedHit = CalculationHitPoint(OverlappedComponent, OtherComp, bFromSweep, SweepResult);
+	const FHitResult ResolvedHit = UCollisionUtill::CalculationHitPoint(OverlappedComponent, OtherComp, bFromSweep, SweepResult);
 	KnightCharacter->TakeDamageAndRagdoll(FinalImpulse, !bIsInstantKill, ResolvedHit);
 }
 

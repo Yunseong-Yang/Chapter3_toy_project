@@ -5,12 +5,14 @@
 
 #include "Character/KnightCharacter.h"
 #include "GameFramework/RotatingMovementComponent.h"
+#include "Utills/CollisionUtill.h"
 
 ARotationLog::ARotationLog()
 {
 	PrimaryActorTick.bCanEverTick = true;
 	
 	RotationSpeed = 100.0f;
+	bIsRollRotation = false;
 	
 	MainStaticMesh = CreateDefaultSubobject<UStaticMeshComponent>("StaticMesh");
 	MainStaticMesh->SetupAttachment(RootComponent);
@@ -23,7 +25,14 @@ void ARotationLog::BeginPlay()
 {
 	Super::BeginPlay();
 
-	RotatingMovement->RotationRate = FRotator(0.f, RotationSpeed, 0.f);
+	if (bIsRollRotation)
+	{
+		RotatingMovement->RotationRate = FRotator(0.f, 0.f, RotationSpeed);
+	}
+	else
+	{
+		RotatingMovement->RotationRate = FRotator(0.f, RotationSpeed, 0.f);
+	}
 }
 
 void ARotationLog::OnTrapOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
@@ -37,6 +46,6 @@ void ARotationLog::OnTrapOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 	
 	const FVector& PushDirection = MainStaticMesh->GetRightVector();
 	const FVector& FinalImpulse = PushDirection * 1000.f;
-	const FHitResult ResolvedHit = CalculationHitPoint(OverlappedComponent, OtherComp, bFromSweep, SweepResult);
+	const FHitResult ResolvedHit = UCollisionUtill::CalculationHitPoint(OverlappedComponent, OtherComp, bFromSweep, SweepResult);
 	KnightCharacter->TakeDamageAndRagdoll(FinalImpulse, !bIsInstantKill, ResolvedHit);
 }
